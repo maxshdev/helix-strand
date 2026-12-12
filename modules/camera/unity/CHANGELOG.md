@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.0-preview.2] - 2026-12-12
+
+- The Inspector pieces (type picker, sections, numbers that read variables, Player/Self/Object
+  targets) moved into Strand 0.7, so every module shares them; this version needs Strand 0.7.
+- Shot look inputs get the input binding menu.
+- The Strand Main Camera Inspector lists the scene's Shot Cameras (click one to select it) and has an
+  **Add Shot Camera** button with the shot type list, so the shots are easy to find from the camera.
+- Strand Main Camera, Shot Camera and Camera Zone have their own icons.
+- A scene with cameras and no Strand Event works: Strand Main Camera starts Strand by itself.
+
 ## [0.2.0-preview.1] - 2026-12-12
 
 Cameras are now set up in the Inspector, like the rest of Strand.

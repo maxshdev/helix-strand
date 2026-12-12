@@ -11,6 +11,7 @@ namespace Strand.Modules.Camera
     /// shot and When the camera finishes blending.
     /// </summary>
     [AddComponentMenu("Strand/Main Camera")]
+    [Icon("Packages/com.helixstudios.strand.camera/Editor/StrandIcons/strand-camera.png")]
     [DisallowMultipleComponent]
     [RequireComponent(typeof(UnityEngine.Camera))]
     [DefaultExecutionOrder(10000)]
@@ -75,7 +76,12 @@ namespace Strand.Modules.Camera
 
         public bool HideObstacles { get => hideObstacles; set => hideObstacles = value; }
 
-        void OnEnable() => current = this;
+        void OnEnable()
+        {
+            current = this;
+            // The Camera module runs on Strand's Host: start it even in a scene without any Strand Event.
+            if (Application.isPlaying) Strand.Unity.StrandRunner.EnsureHost();
+        }
 
         void OnDisable()
         {
